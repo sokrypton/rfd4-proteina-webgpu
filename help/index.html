@@ -56,7 +56,7 @@
   <nav class="toc" aria-label="Contents">
     <a href="#start">Start</a><a href="#card">The design card</a><a href="#kept">Fixed, rigid, free</a><a href="#pieces">Pieces</a><a href="#select">Picking residues</a>
     <a href="#chains">Chains</a><a href="#look">Colours</a><a href="#run">Running</a><a href="#designs">Designs</a>
-    <a href="#examples">Examples</a><a href="#terms">Words</a>
+    <a href="#examples">Examples</a><a href="#symmetry">Symmetry</a><a href="#terms">Words</a>
   </nav>
 
   <h2 id="start">Start</h2>
@@ -73,6 +73,11 @@
   <figure class="narrow"><img src="img/start.webp" alt="The start screen: + new, + pdb, + lig, and the examples" loading="lazy"><figcaption>Start from parts, or from an example.</figcaption></figure>
   <p>Or open one of the <a href="#examples">examples</a>: each is fetched from its PDB entry and set up for you.
     <span class="ui">Clear</span> empties the job; <span class="ui">Undo</span> brings it back.</p>
+
+  <h2 id="symmetry">Symmetry</h2>
+  <p>Symmetry-constrained generation is not available in this browser app yet. Adding several chains does not make
+    them symmetric. Native RFD4 symmetry inputs are rejected so their constraints cannot be silently discarded.</p>
+  <p>Symmetric designs currently require a symmetry-enabled native RFD4 installation.</p>
 
   <h2 id="card">The design card</h2>
   <p>The card lists each chain as pieces, in order: what is kept, what is free, and where new residues go.</p>

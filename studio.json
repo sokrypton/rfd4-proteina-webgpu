@@ -1,7 +1,7 @@
 {
   "_comment": "The AtomWorks Studio release this site is built from: the atomworks-studio wheel on PyPI, whose annotation_studio/web/ directory is the browser bundle. tools/build-studio.mjs downloads that wheel, checks it against sha256 (the wheel's, as PyPI lists it) and composes index.html from it. Nothing from Studio is vendored in this repository.",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "package": "atomworks-studio",
-  "sha256": "080014055528d15c77147c79617aa6c6ccbc2f4a3cb10afda0a9b8b615bde2e5",
+  "sha256": "41edddf36da4a430c2ad3d6c855ce9e92044901a93246e26a050e9d4dc015af1",
   "title": "AtomWorks Studio · RFD4-Proteina (WebGPU)"
 }

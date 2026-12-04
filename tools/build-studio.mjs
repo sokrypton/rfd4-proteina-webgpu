@@ -75,6 +75,17 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => {
   return statSync(path).isDirectory() ? walk(path) : [path];
 });
 const emitted = walk(join(bundle, 'assets')).map((path) => relative(bundle, path));
+// Keep the complete hashed frontend inventory, including Studio's standalone entry modules at the bundle root.
+const provenanceFile = join(bundle, 'assets/FRONTEND_PROVENANCE.json');
+if (existsSync(provenanceFile)) {
+  const { artifacts } = JSON.parse(readFileSync(provenanceFile, 'utf8'));
+  for (const [file, expected] of Object.entries(artifacts)) {
+    if (file.startsWith('/') || file.split('/').includes('..')) throw new Error(`Invalid Studio artifact path: ${file}`);
+    const actual = createHash('sha256').update(readFileSync(join(bundle, file))).digest('hex');
+    if (actual !== expected) throw new Error(`Studio provenance mismatch: ${file}`);
+    if (!emitted.includes(file)) emitted.push(file);
+  }
+}
 for (const file of existsSync(LIST) ? JSON.parse(readFileSync(LIST, 'utf8')) : []) {
   rmSync(join(ROOT, file), { force: true });
 }

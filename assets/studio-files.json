@@ -1,10 +1,17 @@
 [
+  "assets/CIF_WASM_NOTICES.txt",
+  "assets/CIF_WASM_PROVENANCE.json",
+  "assets/FRONTEND_NOTICES.txt",
+  "assets/FRONTEND_PROVENANCE.json",
+  "assets/H264_MP4V2_SOURCE.tar.gz",
+  "assets/PATINAE_WASM_NOTICES.txt",
+  "assets/PATINAE_WASM_PROVENANCE.json",
   "assets/annotation_studio_core_bg-0zBgLIOf.wasm",
   "assets/card-C_gAQ5Ec.js",
   "assets/cells-D9Q81GMa.jpg",
   "assets/contract-C2S_2bcs.js",
+  "assets/index-PPQFV5Ez.js",
   "assets/index-XVSNrjGR.css",
-  "assets/index-_4pM9QuV.js",
   "assets/molstar-B9UmoGmw.js",
   "assets/molstar-B_sG5foz.css",
   "assets/nebula_back6-DGSZ_tzT.jpg",
@@ -18,5 +25,7 @@
   "assets/patinae-BnEqnOEy.js",
   "assets/patinae_web-BJnzZAZI-BErUWgRs.js",
   "assets/patinae_web_bg.wasm",
-  "assets/preload-helper-CRzLMJPS.js"
+  "assets/preload-helper-CRzLMJPS.js",
+  "design-card.js",
+  "refold-panel.js"
 ]

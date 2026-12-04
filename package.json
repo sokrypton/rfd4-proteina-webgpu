@@ -26,6 +26,8 @@
     "web",
     "assets",
     "index.html",
+    "design-card.js",
+    "refold-panel.js",
     "README.md"
   ],
   "exports": {
