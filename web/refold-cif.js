@@ -13,7 +13,7 @@
  *
  * Pure: strings in and out.
  */
-import { catRows, parseCifBlock } from '../shared/rfd4p/pipeline/cif.js';
+import { catRows, parseCifBlock } from '../js/shared/rfd4p/pipeline/cif.js';
 import { AMINO, DNA, RNA } from './refold-input.js';
 
 const TABLE = { protein: AMINO, dna: DNA, rna: RNA };

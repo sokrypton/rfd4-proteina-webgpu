@@ -27,7 +27,7 @@ export const refoldTermsStorage = {
  * @returns {object} a `RefoldProvider` for Studio's panel
  */
 export function createLocalFoldProvider(app) {
-  /** The LocalFold module, loaded on the first refold only (~6 MB, tools/sync-localfold.mjs). */
+  /** The LocalFold module, loaded on the first refold only (~6 MB, from js/: web/localfold.js). */
   const localFold = () => import('./localfold.js');
 
   return {

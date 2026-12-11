@@ -189,7 +189,7 @@ try {
   if (!navigator.gpu) throw new Error("no navigator.gpu: Chrome was launched without WebGPU");
   const adapter = await navigator.gpu.requestAdapter({ powerPreference: "high-performance" });
   if (adapter === null) throw new Error("no WebGPU adapter");
-  const { requestWebGpuDevice } = await import("/webgpu/index.js");
+  const { requestWebGpuDevice } = await import("/js/fold/rfd4p/index.js");
   const { device } = await requestWebGpuDevice(${NO_SUBGROUPS ? '{ exclude: ["subgroups", "subgroup-size-control"] }' : ""});
   device.addEventListener("uncapturederror", (event) => {
     post({ ok: false, error: "uncaptured: " + event.error.message, logs });
@@ -275,7 +275,7 @@ async function main() {
       { stdio: ["ignore", "ignore", "pipe"] })
     : spawn(CHROME, [
     // LOCALFOLD_HEADED=1 opens a real window on macOS too: headless Chrome tolerates
-    // command buffers that a visible one kills as a GPU hang (SPEED-HANDOFF.md rule 4).
+    // command buffers that a visible one kills as a GPU hang (js/docs/RFD4P-SPEED.md rule 4).
     ...((process.platform === "linux" && !LINUX_HEADLESS) || process.env.LOCALFOLD_HEADED === "1" ? [] : ["--headless=new"]),
     ...(STOCK_FLAGS ? [] : ["--enable-unsafe-webgpu"]), "--disable-gpu-sandbox",
     ...PLATFORM_FLAGS,

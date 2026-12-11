@@ -1,7 +1,7 @@
 /**
  * Every bundled Studio example can be rebuilt from a bare structure with the document operations the design card
  * clicks: strip the example (segments realized into plain residues, all conditions reset), replay what a user would
- * click, and compare what the model reads (test/model-read.js) with the original's. (The card's own recipes for the
+ * click, and compare what the model reads (js/test/rfd4p-model-read.js) with the original's. (The card's own recipes for the
  * examples are Studio's; this holds the operations on the page's engine.)
  */
 import test from 'node:test';
@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { StudioDoc } from '../web/studio-api.js';
-import { modelRead, segmentsOf } from './model-read.js';
+import { modelRead, segmentsOf } from '../js/test/rfd4p-model-read.js';
 
 const cifOf = (file) => readFileSync(new URL(`../web/studio/examples/${file}`, import.meta.url), 'utf8');
 const summary = (doc) => modelRead(doc);

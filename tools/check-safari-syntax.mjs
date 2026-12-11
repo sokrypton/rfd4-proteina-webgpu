@@ -5,8 +5,8 @@
  *
  *     npm run check:safari
  */
-import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -17,8 +17,10 @@ if (!existsSync(JSC)) {
 }
 const files = [
   ...readdirSync("assets").filter((f) => f.endsWith(".js")).map((f) => join("assets", f)),
-  ...execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "web/*.js", "shared/*.js", "webgpu/*.js", "webgl/*.js", "cpu/*.js", "vendor/*.js"], { encoding: "utf8" })
-    .split("\n").filter(Boolean),
+  // Every module the page can load, engine and refold included: index.html's import map is that set
+  // (tools/stamp-modules.mjs walks the page's import closure into js/, which `git ls-files` cannot see into).
+  ...Object.keys(JSON.parse(/<script type="importmap">([\s\S]*?)<\/script>/.exec(readFileSync("index.html", "utf8"))[1]).imports)
+    .map((url) => url.replace(/^\.\//, "")),
 ];
 const script = join(mkdtempSync(join(tmpdir(), "safari-syntax-")), "check.js");
 writeFileSync(script, `let bad = 0;

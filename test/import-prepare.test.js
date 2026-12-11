@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { parseCifToAtomArray, parseCifBlock } from '../shared/rfd4p/pipeline/cif.js';
-import { parseOperationExpression, prepareRcsbStructure } from '../shared/rfd4p/pipeline/prepare.js';
+import { parseCifToAtomArray, parseCifBlock } from '../js/shared/rfd4p/pipeline/cif.js';
+import { parseOperationExpression, prepareRcsbStructure } from '../js/shared/rfd4p/pipeline/prepare.js';
 import { StudioDoc } from '../web/studio-api.js';
 
 const HEADER = [
@@ -100,7 +100,7 @@ test('rcsb preparation: waters, additives, MSE, per-chain altloc, unmodeled resi
 });
 
 test('CCD components are fetched only when needed, merged, and failures are tolerated', async () => {
-  const { componentsNeedingCcd, fetchCcdComponents, mergeCcdIntoBlock } = await import('../shared/rfd4p/pipeline/ccd.js');
+  const { componentsNeedingCcd, fetchCcdComponents, mergeCcdIntoBlock } = await import('../js/shared/rfd4p/pipeline/ccd.js');
   const fileBlock = parseCifBlock([
     'data_x', 'loop_', '_chem_comp_bond.comp_id', '_chem_comp_bond.atom_id_1', '_chem_comp_bond.atom_id_2',
     '_chem_comp_bond.value_order', 'SAM N CA SING', '#',

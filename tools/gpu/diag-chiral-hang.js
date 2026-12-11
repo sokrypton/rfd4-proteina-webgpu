@@ -1,5 +1,5 @@
 /**
- * SPEED-HANDOFF section 11: intermittent GPU reset on chiral-ligand inputs, and slow first forwards.
+ * js/docs/RFD4P-SPEED.md section 11: intermittent GPU reset on chiral-ligand inputs, and slow first forwards.
  *
  * Runs the chiral case (SAM) and a non-chiral control (the enzyme's ORO) repeatedly, recording per-step wall
  * time and whether the fused GPU step loop was taken, so the "first two forwards are 2-4x slow" pattern and any
@@ -30,7 +30,7 @@ export async function main(device, args = []) {
   const app = win.rfd4pApp;
   // The card's status line (the page's runs report there).
   const statusEl = () => win.document.getElementById('rfd4p-status-message');
-  const { RFD4P_PRESETS } = await import('/webgpu/index.js');
+  const { RFD4P_PRESETS } = await import('/js/fold/rfd4p/index.js');
   const known = new Set(RFD4P_PRESETS.map((p) => p.id));
   const out = { availablePresets: [...known], nsteps, runs, results: [] };
 

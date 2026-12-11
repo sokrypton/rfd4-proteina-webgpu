@@ -20,9 +20,6 @@
     "node": ">=22"
   },
   "files": [
-    "shared",
-    "cpu",
-    "webgpu",
     "web",
     "assets",
     "index.html",
@@ -30,21 +27,12 @@
     "refold-panel.js",
     "README.md"
   ],
-  "exports": {
-    ".": "./webgpu/index.js",
-    "./shared/*": "./shared/*",
-    "./cpu/*": "./cpu/*",
-    "./webgpu/*": "./webgpu/*"
-  },
   "scripts": {
     "test": "node $(node --v8-options 2>/dev/null | grep -qe '--js-float16array' && node -e 'process.exit(typeof Float16Array === \"undefined\" ? 0 : 1)' && echo --js-float16array) --test --test-concurrency=1 $(ls test/*.test.js | grep -v '\\.gpu\\.')",
-    "test:gpu": "node tools/gpu-chrome.mjs tools/gpu/check-rfd4p.js",
+    "test:gpu": "node tools/gpu-chrome.mjs tools/gpu/check-webapp.js",
     "serve": "node tools/serve.mjs 4173",
     "build:studio": "node tools/build-studio.mjs",
     "stamp": "node tools/stamp-modules.mjs",
-    "sync:localfold": "node tools/sync-localfold.mjs",
-    "export:weights": "python3 tools/export_rfd4p_model.py",
-    "check:safari": "node tools/check-safari-syntax.mjs",
-    "check:webgl": "node tools/gpu-chrome.mjs tools/gpu/check-webgl.js"
+    "check:safari": "node tools/check-safari-syntax.mjs"
   }
 }

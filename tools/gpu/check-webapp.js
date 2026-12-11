@@ -15,7 +15,7 @@
  *   DISPLAY=:99 node tools/gpu-chrome.mjs tools/gpu/check-webapp.js
  */
 
-import { RFD4P_PRESETS } from '../../webgpu/index.js';
+import { RFD4P_PRESETS } from '../../js/fold/rfd4p/index.js';
 
 export async function main() {
   const iframe = document.createElement('iframe');

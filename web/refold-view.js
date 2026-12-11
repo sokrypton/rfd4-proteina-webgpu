@@ -1,9 +1,9 @@
 /**
- * Refolding a finished design with a folding model (LocalFold's `refoldDesign`, vendored by tools/sync-localfold.mjs):
+ * Refolding a finished design with a folding model (LocalFold's `refoldDesign`, from colabfold-js, js/):
  * which chains count as designed, how the refold is drawn over the design, and how its numbers read. Pure, so it is
  * unit-tested without a GPU; web/app.js loads the refold code itself only when a refold is asked for.
  */
-import { toCifString } from '../shared/rfd4p/output.js';
+import { toCifString } from '../js/shared/rfd4p/output.js';
 
 /** Models offered for a refold, in menu order. AlphaFold 3's parameters carry Google DeepMind's terms. */
 export const REFOLD_MODELS = {

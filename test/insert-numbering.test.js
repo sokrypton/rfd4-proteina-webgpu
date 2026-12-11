@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { buildBatch } from '../shared/rfd4p/pipeline/index.js';
+import { buildBatch } from '../js/shared/rfd4p/pipeline/index.js';
 import { StudioDoc } from '../web/studio-api.js';
 
 const binder = () => new StudioDoc(readFileSync(new URL('../web/studio/examples/protein_binder.cif', import.meta.url), 'utf8'), 'binder');

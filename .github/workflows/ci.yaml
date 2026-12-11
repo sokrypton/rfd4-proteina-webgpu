@@ -1,6 +1,6 @@
 name: CI
 
-# The GPU gates (tools/gpu/*) need a real WebGPU adapter and are run locally; see SPEED-HANDOFF.md section 7.
+# The GPU gates (tools/gpu/*) need a real WebGPU adapter and are run locally; the engine's own gates live with it in js/ (sokrypton/colabfold-js, docs/RFD4P-HANDOFF.md).
 # Everything here runs without a GPU, so it can gate every push. Two gates rotted unnoticed for five days
 # because nothing ran automatically, which is what this exists to stop.
 
@@ -27,6 +27,9 @@ jobs:
         node: ['22', '24']
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          # js/ is sokrypton/colabfold-js: the engine and LocalFold's refold, which the page and the tests import.
+          submodules: true
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: ${{ matrix.node }}
@@ -37,12 +40,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          # js/ is sokrypton/colabfold-js: the engine and LocalFold's refold, which the page and the tests import.
+          submodules: true
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
 
       - name: Every shipped module parses
-        run: git ls-files 'web/*.js' 'shared/**/*.js' 'webgpu/**/*.js' 'cpu/**/*.js' 'tools/**/*.mjs' 'tools/gpu/*.js' | xargs -n1 node --check
+        run: git ls-files 'web/*.js' '*.js' 'tools/**/*.mjs' 'tools/gpu/*.js' | xargs -n1 node --check
 
       - name: Page integrity (assets resolve, Studio bridge is real)
         run: node tools/check-page-integrity.mjs

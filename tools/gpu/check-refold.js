@@ -56,9 +56,10 @@ export async function main(device, args = []) {
   const card = app.card;
   const doc = win.document;
   if (opt.weights) {
-    // The vendored LocalFold's own module instance (vendor/ is outside the import map), as its loader reads it.
-    const pin = await (await fetch('/localfold.json')).json();
-    const { MODEL_BUNDLES } = await win.eval(`import('/vendor/localfold-${pin.commit}/shared/bundles/manifests/index.js')`);
+    // The page's own module instance: the page's URL for it, which the import map turns into the stamped URL the
+    // refold's loader imported (a bare './js/...' here would resolve against this tool's URL instead).
+    const manifests = new URL('js/shared/bundles/manifests/index.js', win.location.href).href;
+    const { MODEL_BUNDLES } = await win.eval(`import(${JSON.stringify(manifests)})`);
     MODEL_BUNDLES[model].remote = undefined;
     MODEL_BUNDLES[model].directory = opt.weights;
   }

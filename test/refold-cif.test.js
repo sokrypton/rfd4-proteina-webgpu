@@ -10,8 +10,7 @@ const ORACLE = read('pte-refold-input.cif');  // RFD4's AF3 oracle's input for t
 const KCX = read('KCX.cif');                  // the PDB's entry for KCX, which is what the oracle's user CCD takes it from
 
 // LocalFold's own reading of a dictionary block, from the pinned vendor copy
-const { commit } = JSON.parse(readFileSync(new URL('../localfold.json', import.meta.url), 'utf8'));
-const { parseCcdComponent } = await import(`../vendor/localfold-${commit}/shared/af3/featurise/ccd-component.js`);
+const { parseCcdComponent } = await import('../js/shared/af3/featurise/ccd-component.js');
 
 const mine = foldInputFromRefoldCif(refoldCifFromDesign(DESIGN, { name: 'pte', dictionary: { KCX } }));
 const theirs = foldInputFromRefoldCif(ORACLE);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { buildBatch, parseCifToAtomArray } from '../shared/rfd4p/pipeline/index.js';
+import { buildBatch, parseCifToAtomArray } from '../js/shared/rfd4p/pipeline/index.js';
 import { StudioDoc } from '../web/studio-api.js';
 
 const input = readFileSync(new URL('../web/studio/examples/unconditional.cif', import.meta.url), 'utf8');

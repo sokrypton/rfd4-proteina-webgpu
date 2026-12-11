@@ -18,12 +18,12 @@ import {
   parseCifBlock,
   parseCifToAtomArray,
   pdbTextToCifText,
-} from '../shared/rfd4p/pipeline/cif.js';
-import { toMultiModelCifString, toPdbString } from '../shared/rfd4p/output.js';
-import { decodeTextOrZstd } from '../shared/rfd4p/pipeline/zstd.js';
-import { RCSB_REMOVE_CCDS, WATER_CCDS, prepareRcsbStructure, removeResidues, removeUnresolvedResidues } from '../shared/rfd4p/pipeline/prepare.js';
-import { componentsNeedingCcd, fetchCcdComponents, mergeCcdIntoBlock } from '../shared/rfd4p/pipeline/ccd.js';
-import { evalPathSelection, evalSelection } from '../shared/rfd4p/pipeline/spec.js';
+} from '../js/shared/rfd4p/pipeline/cif.js';
+import { toMultiModelCifString, toPdbString } from '../js/shared/rfd4p/output.js';
+import { decodeTextOrZstd } from '../js/shared/rfd4p/pipeline/zstd.js';
+import { RCSB_REMOVE_CCDS, WATER_CCDS, prepareRcsbStructure, removeResidues, removeUnresolvedResidues } from '../js/shared/rfd4p/pipeline/prepare.js';
+import { componentsNeedingCcd, fetchCcdComponents, mergeCcdIntoBlock } from '../js/shared/rfd4p/pipeline/ccd.js';
+import { evalPathSelection, evalSelection } from '../js/shared/rfd4p/pipeline/spec.js';
 
 const RESIDUE_CODES = {
   ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C',

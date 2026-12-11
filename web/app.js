@@ -30,7 +30,7 @@ import {
   superimposeCoords3D,
   toCifString,
   toPdbString,
-} from '../webgpu/index.js';
+} from '../js/fold/rfd4p/index.js';
 import {
   StudioDoc,
   buildLiveFrameCifFromCa,
@@ -41,8 +41,8 @@ import {
 } from './studio-api.js';
 import { createLocalFoldProvider, refoldRecordForZip, refoldTermsStorage } from './refold-provider.js';
 import { motifAtomsOf } from './motif-metrics.js';
-import { webgl2Available } from '../webgl/rfd4p/gl.js';
-import { Rfd4pModelGL } from '../webgl/rfd4p/model.js';
+import { webgl2Available } from '../js/webgl/rfd4p/gl.js';
+import { Rfd4pModelGL } from '../js/webgl/rfd4p/model.js';
 import { criteriaKind, designedChains, motifSlots, partialTemplates, polymerChains } from './refold-view.js';
 
 installStudioApiInterceptor();

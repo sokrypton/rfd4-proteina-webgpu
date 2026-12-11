@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 import { readFileSync } from 'node:fs';
 
-import { buildBatch } from '../shared/rfd4p/pipeline/index.js';
+import { buildBatch } from '../js/shared/rfd4p/pipeline/index.js';
 import { StudioDoc } from '../web/studio-api.js';
 
 const atom = (k, name, el, seq, x) =>

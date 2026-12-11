@@ -4,7 +4,7 @@
  * and a design. What the card's "+ seq" relies on from this engine.
  *   node tools/gpu-chrome.mjs tools/gpu/probe-sequence-target.js [--seq=...] [--nsteps=20]
  */
-import { ATOM37_NAMES, UNIFIED_ATOM37_TOKENS, UNIFIED_RESTYPE_ATOM37_MASK } from '../../shared/rfd4p/encoding.js';
+import { ATOM37_NAMES, UNIFIED_ATOM37_TOKENS, UNIFIED_RESTYPE_ATOM37_MASK } from '../../js/shared/rfd4p/encoding.js';
 
 const ONE = { A: 'ALA', R: 'ARG', N: 'ASN', D: 'ASP', C: 'CYS', Q: 'GLN', E: 'GLU', G: 'GLY', H: 'HIS', I: 'ILE',
   L: 'LEU', K: 'LYS', M: 'MET', F: 'PHE', P: 'PRO', S: 'SER', T: 'THR', W: 'TRP', Y: 'TYR', V: 'VAL' };

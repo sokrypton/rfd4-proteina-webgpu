@@ -21,7 +21,7 @@
  *
  * Pure: a string in, plain objects out, so test/refold-input.test.js holds it without a browser.
  */
-import { catRows, parseCifBlock } from '../shared/rfd4p/pipeline/cif.js';
+import { catRows, parseCifBlock } from '../js/shared/rfd4p/pipeline/cif.js';
 
 export const AMINO = { ALA: 'A', ARG: 'R', ASN: 'N', ASP: 'D', CYS: 'C', GLN: 'Q', GLU: 'E', GLY: 'G', HIS: 'H', ILE: 'I',
   LEU: 'L', LYS: 'K', MET: 'M', PHE: 'F', PRO: 'P', SER: 'S', THR: 'T', TRP: 'W', TYR: 'Y', VAL: 'V' };

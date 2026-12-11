@@ -3,16 +3,11 @@
  * templates (refold-input.js reads it; refold-cif.js writes it in the browser; tools/oracle/af3_refold_input.py writes
  * it by running the oracle itself). LocalFold's own `refoldDesign` reads a PDB and cannot name a modified residue or a
  * ligand the PDB does not have; this is its steps (web/validate-design.js) with the fold's input taken from that CIF,
- * and its fit and score reused as they are from the pinned vendor copy.
+ * and its fit and score reused as they are from colabfold-js (js/).
  */
 import { foldInputFromRefoldCif, restoreLigandNames } from './refold-input.js';
 import { dictionaryCodes, parentsOf, pdbWithParents, refoldCifFromDesign } from './refold-cif.js';
 
-/** A module of the vendored LocalFold closure, by its path in LocalFold (the pin names the directory). */
-async function vendored(path) {
-  const { commit } = await (await fetch(new URL('../localfold.json', import.meta.url))).json();
-  return import(/* @vite-ignore */ new URL(`../vendor/localfold-${commit}/${path}`, import.meta.url).href);
-}
 
 /** The PDB's entry for each of the design's non-standard components that has one; a component it lacks is left out. */
 async function dictionaryFor(cif, ccdUrl, signal) {
@@ -40,7 +35,7 @@ export async function refoldDesign(lf, options) {
   const status = options.status ?? (() => {});
   if (lf.FOLDERS[model] === undefined) throw new Error(`no folding model ${model} (have ${Object.keys(lf.FOLDERS).join(', ')})`);
   const [{ keptTemplates, refoldOverlay }, { describeValidation, selfConsistency }, { ccdUrl }] = await Promise.all([
-    vendored('cpu/design/refold.js'), vendored('cpu/design/validate.js'), vendored('shared/af3/featurise/ccd-component.js')]);
+    import('../js/cpu/design/refold.js'), import('../js/cpu/design/validate.js'), import('../js/shared/af3/featurise/ccd-component.js')]);
 
   // The refold's one input. For a design the page made, the CIF is written here the way the oracle writes it: which
   // chains to template is LocalFold's rule (kept chains whole, a designed chain in part where the job kept part of it).

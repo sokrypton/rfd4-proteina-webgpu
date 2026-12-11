@@ -67,20 +67,19 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 
 ## fzstd
 
-`shared/rfd4p/vendor/fzstd.js` is [fzstd](https://github.com/101arrowz/fzstd) 0.1.1, unmodified, under the MIT License
-(`shared/rfd4p/vendor/LICENSE-fzstd.txt`).
+`js/shared/rfd4p/vendor/fzstd.js` is [fzstd](https://github.com/101arrowz/fzstd) 0.1.1, unmodified, under the MIT License
+(`js/shared/rfd4p/vendor/LICENSE-fzstd.txt`).
 
 ## RFD4-Proteina weights
 
-`weights/int8/` holds a block-64 INT8 quantization (by `tools/export_rfd4p_model.py`) of the
+`weights/int8/` holds a block-64 INT8 quantization (by colabfold-js's `tools/export_rfd4p_model.py`) of the
 [nvidia/RFD4-Proteina](https://huggingface.co/nvidia/RFD4-Proteina) checkpoint, which its model card releases under the
 BSD-3-Clause license. See the model card for the authors' terms and citation.
 
 ## LocalFold
 
-`vendor/localfold-<commit>/` is copied unmodified from [LocalFold](https://github.com/sokrypton/localfold) at the commit
-pinned in `localfold.json`, by `tools/sync-localfold.mjs`; its `LICENSE` (Beer-Ware, Sergey Ovchinnikov) is copied
-with it. The refold models' parameters are not redistributed here: the page downloads them from Hugging Face
+The refold is LocalFold's, from [colabfold-js](https://github.com/sokrypton/colabfold-js) (the `js/` submodule, which
+also holds this site's model code) under its `LICENSE` (Beer-Ware, Sergey Ovchinnikov). The refold models' parameters are not redistributed here: the page downloads them from Hugging Face
 (`sokrypton/localfold`) when a refold is asked for. OpenBind-0 is Apache 2.0. AlphaFold 3's parameters are Google
 DeepMind's, under their [weights terms of use](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_TERMS_OF_USE.md)
 and [prohibited use policy](https://github.com/google-deepmind/alphafold3/blob/main/WEIGHTS_PROHIBITED_USE_POLICY.md);

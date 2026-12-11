@@ -1,7 +1,7 @@
 /**
  * Compound edits of a document (the page's in-browser Studio API, web/studio-api.js) as the design card makes them: a
  * batch of conditions, a segment's range, scaffolding a motif. Each is one Undo step, a refused edit leaves no trace, and
- * what the model reads (test/model-read.js, new-residue blocks by `segmentsOf`) is what the edit says. (The card's own
+ * what the model reads (js/test/rfd4p-model-read.js, new-residue blocks by `segmentsOf`) is what the edit says. (The card's own
  * reading of a document and its recipes are Studio's, tested there.)
  */
 import test from 'node:test';
@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import { StudioDoc } from '../web/studio-api.js';
-import { modelRead, segmentsOf } from './model-read.js';
+import { modelRead, segmentsOf } from '../js/test/rfd4p-model-read.js';
 
 const exampleCif = (file) => readFileSync(new URL(`../web/studio/examples/${file}`, import.meta.url), 'utf8');
 const open = (file = 'inverse_folding.cif') => new StudioDoc(exampleCif(file), file);
